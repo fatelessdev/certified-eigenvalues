@@ -1,0 +1,39 @@
+name: API documentation
+
+# Manual: generating pages for the imported part of Mathlib is slow. Before the first run, set
+# Settings > Pages > Source to "GitHub Actions".
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: leanprover/lean-action@v1
+        with:
+          build: "true"
+          test: "false"
+          lint: "false"
+      - name: Generate documentation
+        working-directory: docbuild
+        run: lake build CertifiedEigenvalues:docs
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docbuild/.lake/build/doc
+      - id: deployment
+        uses: actions/deploy-pages@v5

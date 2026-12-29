@@ -1,0 +1,23 @@
+# Lean / Lake
+.lake/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Octave / MATLAB
+octave-workspace
+*.asv
+*.m~
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+
+# Local configuration
+.env
+.env.*

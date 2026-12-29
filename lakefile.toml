@@ -1,0 +1,26 @@
+name = "certifiedEigenvalues"
+version = "0.1.0"
+description = "Certified a posteriori eigenvalue enclosures for symmetric operators"
+keywords = ["linear-algebra", "spectral-theory", "numerical-analysis", "eigenvalues"]
+license = "Apache-2.0"
+defaultTargets = ["CertifiedEigenvalues"]
+testDriver = "AxiomAudit"
+lintDriver = "batteries/runLinter"
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+pp.unicode.fun = true
+weak.linter.mathlibStandardSet = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "CertifiedEigenvalues"
+
+# Not a default target: run it with `lake test`.
+[[lean_lib]]
+name = "AxiomAudit"
